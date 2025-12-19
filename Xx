@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Joweria! 💖</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Styles */
+        :root {
+            --primary-pink: #ff6b8b;
+            --secondary-purple: #9d65c9;
+            --accent-yellow: #ffd166;
+            --light-bg: #fff9fb;
+            --dark-text: #333333;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --gradient-hero: linear-gradient(135deg, #ff6b8b 0%, #9d65c9 50%, #4cc9f0 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            overflow-x: hidden;
+            background-color: var(--light-bg);
+            padding-top: 70px; /* Offset for fixed navbar */
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(255, 107, 139, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar-brand {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            margin: 0 10px;
+            transition: color 0.3s;
+            color: white !important;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-yellow) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            color: var(--accent-yellow);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-from {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--accent-yellow);
+            color: var(--dark-text);
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 209, 102, 0.4);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 209, 102, 0.6);
+            color: var(--dark-text);
+        }
+
+        /* Floating Balloons */
+        .floating-balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.7;
+        }
+
+        .balloon1 {
+            top: 20%;
+            left: 10%;
+            animation: floatUp 8s ease-in-out infinite;
+            color: #ffd166;
+        }
+
+        .balloon2 {
+            top: 60%;
+            right: 15%;
+            animation: floatUp 10s ease-in-out infinite 1s;
+            color: #ff6b8b;
+        }
+
+        .balloon3 {
+            top: 40%;
+            right: 20%;
+            animation: floatUp 9s ease-in-out infinite 0.5s;
+            color: #9d65c9;
+        }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-purple);
+            margin-bottom: 3rem;
+        }
+
+        /* Gallery Section */
+        .gallery-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.5s, box-shadow 0.5s;
+            box-shadow: var(--shadow);
+            background: white;
+            height: 300px;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .color-block {
+            height: 200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2rem;
+            border-bottom: 3px solid white;
+        }
+
+        .color-block i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .color-1 { background: linear-gradient(135deg, #ff6b8b, #ff9e6d); }
+        .color-2 { background: linear-gradient(135deg, #9d65c9, #4cc9f0); }
+        .color-3 { background: linear-gradient(135deg, #ffd166, #06d6a0); }
+        .color-4 { background: linear-gradient(135deg, #ef476f, #ffd166); }
+        .color-5 { background: linear-gradient(135deg, #118ab2, #06d6a0); }
+        .color-6 { background: linear-gradient(135deg, #073b4c, #118ab2); }
+        .color-7 { background: linear-gradient(135deg, #ff9e6d, #ef476f); }
+        .color-8 { background: linear-gradient(135deg, #83c5be, #006d77); }
+        .color-9 { background: linear-gradient(135deg, #e29578, #ffddd2); }
+        .color-10 { background: linear-gradient(135deg, #006d77, #83c5be); }
+        .color-11 { background: linear-gradient(135deg, #ffddd2, #ff9e6d); }
+        .color-12 { background: linear-gradient(135deg, #e9c46a, #2a9d8f); }
+        .color-13 { background: linear-gradient(135deg, #2a9d8f, #e9c46a); }
+        .color-14 { background: linear-gradient(135deg, #7209b7, #3a0ca3); }
+        .color-15 { background: linear-gradient(135deg, #4361ee, #4cc9f0); }
+
+        /* Messages Section */
+        .messages {
+            background: linear-gradient(to bottom, #fff9fb, #f0e6f6);
+        }
+
+        .message-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+            border-top: 8px solid var(--primary-pink);
+            margin-bottom: 20px;
+        }
+
+        .message-card.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .message-author {
+            font-weight: 700;
+            color: var(--primary-pink);
+            font-size: 1.2rem;
+        }
+
+        .btn-msg {
+            background: var(--secondary-purple);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-msg:hover {
+            background: var(--primary-pink);
+            transform: scale(1.05);
+        }
+
+        /* Final Wish Section */
+        .final-wish {
+            background: linear-gradient(45deg, #ffd166, #ff9e6d);
+            border: none;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 107, 139, 0.3);
+            color: #333;
+        }
+
+        .wish-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: #b33951;
+        }
+
+        .wish-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            color: #333;
+        }
+
+        /* Confetti Animation */
+        .confetti-container {
+            position: relative;
+            height: 60px;
+            margin: 20px 0;
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+        }
+
+        .confetti:nth-child(1) {
+            color: #ff6b8b;
+            left: 20%;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        .confetti:nth-child(2) {
+            color: #9d65c9;
+            left: 50%;
+            animation: confettiFall 3s linear infinite 0.5s;
+        }
+
+        .confetti:nth-child(3) {
+            color: #4cc9f0;
+            left: 80%;
+            animation: confettiFall 3s linear infinite 1s;
+        }
+
+        @keyframes confettiFall {
+            0% { top: -30px; opacity: 0; transform: rotate(0deg); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; transform: rotate(360deg); }
+        }
+
+        /* Action Buttons */
+        .btn-music, .btn-surprise {
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-music {
+            background: linear-gradient(to right, #4cc9f0, #4361ee);
+            color: white;
+        }
+
+        .btn-surprise {
+            background: linear-gradient(to right, #ff9e6d, #ff6b8b);
+            color: white;
+        }
+
+        .btn-music:hover, .btn-surprise:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(to right, #333, #555);
+            color: white;
+            font-weight: 300;
+        }
+
+        .heart-beat {
+            color: #ff6b8b;
+            animation: heartbeat 1.5s infinite;
+            margin: 0 5px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Modal Surprise */
+        .surprise-icon {
+            font-size: 4rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        .modal-message {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        .animate-pop {
+            animation: popIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fade {
+            animation: fadeUp 1s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Music Player Styling */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 107, 139, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .music-toggle {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .music-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .section-title { font-size: 2.8rem; }
+            .message-text { font-size: 1.4rem; }
+            .wish-title { font-size: 2.2rem; }
+            .wish-text { font-size: 1.1rem; }
+            .btn-hero, .btn-music, .btn-surprise { padding: 12px 25px; }
+            .floating { font-size: 2rem; }
+            .music-player { bottom: 10px; right: 10px; padding: 8px 12px; }
+            .gallery-card { height: 250px; }
+            .color-block { height: 150px; }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-card { height: 220px; }
+            .color-block { height: 130px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-birthday-cake"></i> Joweria's Day</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Color Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#messages">Love Notes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#wishes">My Wish</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero d-flex align-items-center">
+        <div class="container text-center">
+            <div class="hero-content">
+                <h1 class="hero-title animate-pop">Happy Birthday, <span class="highlight">Joweria</span>!</h1>
+                <p class="hero-subtitle">Every moment with you is a celebration. Today, the world celebrates you.</p>
+                <p class="hero-from">From the one who loves you endlessly, <strong>Developer Enock West</strong></p>
+                <a href="#gallery" class="btn-hero">Begin the Celebration <i class="fas fa-arrow-down"></i></a>
+            </div>
+            <div class="floating-balloons">
+                <i class="fas fa-balloon floating balloon1"></i>
+                <i class="fas fa-heart floating balloon2"></i>
+                <i class="fas fa-star floating balloon3"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Gallery Section -->
+    <section id="gallery" class="gallery py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Colorful Memories</h2>
+            <p class="section-subtitle text-center">Each color represents a beautiful memory with you</p>
+            <div class="row g-4">
+                <!-- Color 1 -->
+                <div class="col-md-4">
+                    <div class="gallery-card animate-fade">
+                        <div class="color-block color-1">
+                            <i class="fas fa-heart"></i>
+                            <div>Memory #1</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Our First Meeting</h5>
+                            <p class="card-text">The day our hearts connected.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Color 2 -->
+                <div class="col-md-4">
+                    <div class="gallery-card animate-fade">
+                        <div class="color-block color-2">
+                            <i class="fas fa-star"></i>
+                            <div>Memory #2</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">First Date</h5>
+                            <p class="card-text">A night to remember forever.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Color 3 -->
+                <div class="col-md-4">
+                    <div class="gallery-card animate-fade">
+                        <div class="color-block color-3">
+                            <i class="fas fa-music"></i>
+                            <div>Memory #3</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Dancing Together</h5>
+                            <p class="card-text">When music brought us closer.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Color 4 -->
+                <div class="col-md-4">
+                    <div class="gallery-card animate-fade">
+                        <div class="color-block color-4">
+                            <i class="fas fa-sun"></i>
+                            <div>Memory #4</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Sunny Days</h5>
+                            <p class="card-text">Bright moments with you.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Color 5 -->
+                <div class="col-md-4">
+                    <div class="gallery-card animate-fade">
+                        <div class="color-block color-5">
+                            <i class="fas fa-moon"></i>
+                            <div>Memory #5</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Starry Nights</h5>
+                            <p class="card-text">Dreaming together under stars.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Color 6 -->
+                <div class="col-md-4">
+                    <div class="gallery-card animate-fade">
+                        <div class="color-block color-6">
+                            <i class="fas fa-coffee"></i>
+                            <div>Memory #6</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Coffee Dates</h5>
+                            <p class="card-text">Warm conversations, warm hearts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Motivational & Romantic Messages -->
+    <section id="messages" class="messages py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Words From My Heart</h2>
+            <p class="section-subtitle text-center">Every word is a reflection of what I feel for you.</p>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="message-card active">
+                        <p class="message-text">"Joweria, your strength inspires me every day. You turn ordinary moments into extraordinary memories."</p>
+                        <div class="message-author">- Enock</div>
+                    </div>
+                    <div class="message-card">
+                        <p class="message-text">"Loving you is the best decision I've ever made. With you, every day feels like a blessing."</p>
+                        <div class="message-author">- Your Developer</div>
+                    </div>
+                    <div class="message-card">
+                        <p class="message-text">"On your birthday, I wish you endless joy, success in all your dreams, and a lifetime of laughter by my side."</p>
+                        <div class="message-author">- With all my love</div>
+                    </div>
+                    <div class="message-card">
+                        <p class="message-text">"You are not just my love; you are my motivation, my peace, and my greatest adventure."</p>
+                        <div class="message-author">- Forever yours</div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button id="prevMsg" class="btn-msg"><i class="fas fa-chevron-left"></i> Previous</button>
+                        <button id="nextMsg" class="btn-msg">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Birthday Wish -->
+    <section id="wishes" class="wishes py-5">
+        <div class="container">
+            <div class="final-wish card animate-pop">
+                <div class="card-body text-center">
+                    <h3 class="wish-title"><i class="fas fa-gift"></i> My Final Birthday Wish For You</h3>
+                    <p class="wish-text">
+                        My dearest Joweria,<br><br>
+                        On this special day, I want you to know how incredibly precious you are. May this year bring you closer to your dreams, surround you with positivity, and fill your life with the same happiness you bring into mine. I am so grateful to be part of your journey.<br><br>
+                        No matter where life takes us, my love for you will remain constant and true. Happy Birthday, my love!<br><br>
+                        <span class="signature">With all my heart,<br><strong>Enock West</strong></span>
+                    </p>
+                    <div class="confetti-container">
+                        <i class="fas fa-star confetti"></i>
+                        <i class="fas fa-heart confetti"></i>
+                        <i class="fas fa-bell confetti"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <button id="showSurprise" class="btn-surprise"><i class="fas fa-magic"></i> A Final Surprise</button>
+                <button id="toggleMusic" class="btn-music"><i class="fas fa-music"></i> Toggle Music</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4 text-center">
+        <div class="container">
+            <p>Made with <i class="fas fa-heart heart-beat"></i> by Developer Enock West for Joweria's Special Day</p>
+            <p class="footer-note">This website is fully responsive and works perfectly on all devices.</p>
+        </div>
+    </footer>
+
+    <!-- Surprise Modal -->
+    <div class="modal fade" id="surpriseModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Just for You, Joweria! 💝</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-crown surprise-icon"></i>
+                    <h4>You are the Queen of my heart!</h4>
+                    <p>On your birthday, I promise to always stand by you, support your dreams, and love you more with each passing day.</p>
+                    <p class="modal-message">You make my world colorful. Happy Birthday once again!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for birthday music -->
+    <audio id="birthdayAudio" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Message Carousel
+        let currentMessage = 0;
+        const messages = document.querySelectorAll('.message-card');
+        
+        function showMessage(index) {
+            messages.forEach(msg => msg.classList.remove('active'));
+            messages[index].classList.add('active');
+        }
+        
+        document.getElementById('nextMsg').addEventListener('click', () => {
+            currentMessage = (currentMessage + 1) % messages.length;
+            showMessage(currentMessage);
+        });
+        
+        document.getElementById('prevMsg').addEventListener('click', () => {
+            currentMessage = (currentMessage - 1 + messages.length) % messages.length;
+            showMessage(currentMessage);
+        });
+        
+        // Auto-rotate messages every 8 seconds
+        setInterval(() => {
+            currentMessage = (currentMessage + 1) % messages.length;
+            showMessage(currentMessage);
+        }, 8000);
+
+        // Birthday Music Player
+        const audio = document.getElementById('birthdayAudio');
+        let isPlaying = false;
+        
+        document.getElementById('toggleMusic').addEventListener('click', function() {
+            if (!isPlaying) {
+                audio.play();
+                this.innerHTML = '<i class="fas fa-volume-mute"></i> Mute Music';
+                isPlaying = true;
+            } else {
+                audio.pause();
+                this.innerHTML = '<i class="fas fa-music"></i> Play Music';
+                isPlaying = false;
+            }
+            
+            // Visual feedback
+            this.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+        });
+
+        // Surprise Modal
+        document.getElementById('showSurprise').addEventListener('click', function() {
+            const modal = new bootstrap.Modal(document.getElementById('surpriseModal'));
+            modal.show();
+            
+            // Add some fun effects
+            this.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollTop > 50) {
+                navbar.style.background = 'rgba(255, 107, 139, 0.98)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 107, 139, 0.95)';
+                navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Add click effect to balloons
+        document.querySelectorAll('.floating').forEach(balloon => {
+            balloon.addEventListener('click', function() {
+                this.style.transform = 'scale(1.5)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+
+        // Add hover effect to gallery cards
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.2)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = 'var(--shadow)';
+            });
+        });
+
+        // Show a welcome message
+        setTimeout(() => {
+            const welcomeAlert = document.createElement('div');
+            welcomeAlert.className = 'alert alert-info alert-dismissible fade show position-fixed';
+            welcomeAlert.style.cssText = 'bottom: 80px; right: 20px; z-index: 1050; max-width: 300px;';
+            welcomeAlert.innerHTML = `
+                <i class="fas fa-heart"></i> Happy Birthday Joweria! Click the buttons to explore.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(welcomeAlert);
+            
+            // Auto dismiss after 5 seconds
+            setTimeout(() => {
+                if(welcomeAlert.parentNode) {
+                    welcomeAlert.remove();
+                }
+            }, 5000);
+        }, 1000);
+    </script>
+</body>
+</html>
